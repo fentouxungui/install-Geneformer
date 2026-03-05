@@ -1,0 +1,93 @@
+# Geneformer Conda环境配置文件
+# 用法: conda env create -f environment.yml -p /path/to/env
+#       或: conda env update -f environment.yml -p /path/to/env
+
+name: mouse-geneformer-2
+channels:
+  - conda-forge
+  - pytorch
+  - nvidia
+  - bioconda
+  - defaults
+
+dependencies:
+  # Python
+  - python=3.10
+
+  # Git相关
+  - git
+  - git-lfs
+
+  # PyTorch (CUDA版本)
+  # 如果系统不支持CUDA，将以下三行替换为:
+  # - pytorch
+  # - torchvision
+  # - torchaudio
+  # - cpuonly
+  - pytorch
+  - torchvision
+  - torchaudio
+  # CUDA运行时 (可选，根据系统CUDA版本选择)
+  # - pytorch-cuda=12.4
+
+  # 数据科学基础包 (使用Conda预编译版本)
+  - pandas
+  - "numpy>=1.17,<2.0"
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+
+  # 深度学习工具
+  - tensorboard
+
+  # 单细胞分析
+  - scanpy
+  - anndata
+  - loompy
+
+  # 编译依赖的包 (必须使用Conda安装以避免GCC 4.8.5编译失败)
+  - pyarrow
+  - h5py
+  - greenlet
+  - llvmlite
+  - numba
+
+  # PEFT (参数高效微调)
+  - peft
+
+  # 其他工具
+  - tqdm
+  - pyyaml
+  - requests
+
+  # Pip包 (需要通过pip安装)
+  - pip
+  - pip:
+      # 核心依赖
+      - transformers==4.44.0
+      - accelerate==1.12.0
+      - datasets==4.6.1
+
+      # 特定版本 (避免兼容性问题)
+      - setuptools==69.5.1
+      - tdigest==0.4.1.0
+
+      # HuggingFace生态系统
+      - huggingface-hub>=0.19.3,<1.0
+      - safetensors>=0.4.1
+      - tokenizers>=0.19,<0.20
+
+      # 其他工具
+      - optuna>=3.0.0
+      - numpy-groupies>=0.9.0
+      - natsort>=8.0.0
+      - colorlog>=6.0.0
+
+      # 注释说明：
+      # 1. Geneformer本身需要从源码安装
+      #    git clone https://huggingface.co/ctheodoris/Geneformer
+      #    cd Geneformer && pip install .
+      #
+      # 2. 大部分包使用Conda安装以获得预编译的二进制文件
+      #    这对于旧版本GCC (4.8.5) 和 GLIBC (2.17) 的系统特别重要

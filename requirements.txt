@@ -1,0 +1,86 @@
+# Geneformer Python包依赖清单
+# 生成时间: 2026-03-04
+# 环境: CentOS 7, GCC 4.8.5, GLIBC 2.17
+
+# 核心依赖
+transformers==4.44.0
+accelerate==1.12.0
+datasets==4.6.1
+peft==0.18.1
+
+# PyTorch生态系统 (通过Conda安装)
+# torch>=2.0.0
+# torchvision>=0.15.0
+# torchaudio>=2.0.0
+
+# 数据处理 (通过Conda安装以避免编译)
+# pandas>=1.5.0
+# numpy>=1.17,<2.0
+# scipy>=1.9.0
+# scikit-learn>=1.0.0
+
+# 可视化 (通过Conda安装)
+# matplotlib>=3.5.0
+# seaborn>=0.12.0
+
+# 深度学习相关 (通过Conda安装)
+# tensorboard>=2.10.0
+
+# 单细胞分析 (通过Conda安装)
+# scanpy>=1.9.0
+# anndata>=0.8.0
+
+# 其他工具
+tqdm>=4.27.0
+pyyaml>=5.1.0
+regex!=2019.12.17
+
+# 重要：特定版本以避免兼容性问题
+setuptools==69.5.1  # pkg_resources兼容性
+tdigest==0.4.1.0    # 避免accumulation-tree编译
+
+# HuggingFace生态系统
+huggingface-hub>=0.19.3,<1.0
+safetensors>=0.4.1
+tokenizers>=0.19,<0.20
+fsspec>=2023.5.0
+
+# 网络请求
+requests>=2.25.0
+certifi>=2020.0.0
+
+# 数据格式
+# h5py>=3.0.0  # 通过Conda安装
+# pyarrow>=10.0.0  # 通过Conda安装
+
+# 其他依赖
+typing-extensions>=3.7.4.3
+packaging>=20.0
+filelock>=3.10.0
+numpy-groupies>=0.9.0
+natsort>=8.0.0
+colorlog>=6.0.0
+
+# 编译相关 (通过Conda安装)
+# greenlet>=2.0.0  # 通过Conda安装
+# llvmlite>=0.39.0  # 通过Conda安装
+# numba>=0.56.0  # 通过Conda安装
+
+# 优化工具
+optuna>=3.0.0
+# bitsandbytes>=0.40.0  # 可选，用于量化
+
+# 注释说明：
+# 1. 标记为"通过Conda安装"的包应使用conda而非pip安装
+#    原因：旧版本GCC (4.8.5) 无法编译这些包的C/C++扩展
+#
+# 2. 特定版本说明：
+#    - transformers==4.44.0: 兼容Geneformer和peft的版本
+#    - accelerate==1.12.0: 兼容peft的版本
+#    - setuptools==69.5.1: 包含pkg_resources（新版已移除）
+#    - tdigest==0.4.1.0: 避免accumulation-tree编译失败
+#    - numpy<2.0: 避免兼容性问题
+#
+# 3. CUDA支持：
+#    - 如果系统有CUDA GPU，PyTorch可通过Conda安装CUDA版本
+#    - 如果系统只有CPU或CUDA版本不兼容，使用CPU-only版本
