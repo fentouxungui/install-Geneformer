@@ -134,7 +134,7 @@ cd "$GENEFORMER_REPO_PATH" || {
     exit 1
 }
 
-"$CONDA_ENV_PATH/bin/pip install" . || {
+"$CONDA_ENV_PATH/bin/pip" install . || {
     log_error "Geneformer安装失败"
     exit 1
 }
@@ -142,7 +142,7 @@ log_info "✓ Geneformer安装完成"
 
 # 步骤7: 安装特定版本的Python依赖
 log_info "步骤 7/8: 安装特定版本的依赖包..."
-"$CONDA_ENV_PATH/bin/pip install" \
+"$CONDA_ENV_PATH/bin/pip" install \
     transformers==4.44.0 \
     accelerate==1.12.0 \
     datasets==4.6.1 \
